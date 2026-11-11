@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { pricing } from '@/data/siteData';
+import { pricing, creditText } from '@/data/siteData';
 
 const categories = Object.keys(pricing.creditMenu);
 
@@ -49,12 +49,15 @@ export default function CreditMenu() {
           <li key={item.label}>
             <span>{item.label}</span>
             <span className="credit-menu__dots" aria-hidden="true" />
-            <strong>
-              {item.credits} {item.credits === 1 ? 'credit' : 'credits'}
-            </strong>
+            <strong>{creditText(item)}</strong>
           </li>
         ))}
       </ul>
+      {active === 'From your design' && (
+        <p className="credit-menu__note">
+          You send the final Figma file with desktop and mobile frames. You pay for the build only, not the design.
+        </p>
+      )}
       <p className="credit-menu__note">Two revision rounds included. Rush delivery (under 24 hours) is 1.5× credits.</p>
     </div>
   );

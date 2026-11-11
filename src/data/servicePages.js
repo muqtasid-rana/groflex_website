@@ -4,7 +4,7 @@
 // Every price comes from `pricing`, so the pages never disagree with /pricing.
 // ============================================================
 
-import { pricing, money } from '@/data/siteData';
+import { pricing, money, creditText } from '@/data/siteData';
 
 const creditItems = Object.values(pricing.creditMenu).flat();
 
@@ -103,9 +103,10 @@ export const servicePages = [
       },
     ],
     credits: [
+      'Landing page from your Figma (up to 8 sections, responsive)',
+      'Each extra page from your Figma',
       'Dev task or bug fix',
       'Web page build (WordPress or Next.js)',
-      'Email template, designed and built',
       'Landing page, designed and built',
       '5-page website, designed and built',
       'Shopify store setup',
@@ -114,7 +115,7 @@ export const servicePages = [
     faq: [
       {
         q: 'Can you build from our designs?',
-        a: 'Yes. Send the Figma file and we build it responsive and pixel-accurate. If there is no design yet, our designers can create one first.',
+        a: `Yes. Send the Figma file and we build it responsive and pixel-accurate. A landing page from your Figma is ${cr('Landing page from your Figma (up to 8 sections, responsive)')} credits and each extra page is ${creditText(creditItem('Each extra page from your Figma'))}. If there is no design yet, our designers can create one first.`,
       },
       {
         q: 'Which platforms do you build on?',
@@ -122,7 +123,7 @@ export const servicePages = [
       },
       {
         q: 'How much does white-label web development cost?',
-        a: `A page build is ${cr('Web page build (WordPress or Next.js)')} credits, a landing page designed and built is ${cr('Landing page, designed and built')} credits and a 5-page website is ${cr('5-page website, designed and built')}. Credits cost ${range.low}–${range.high} each depending on your plan. Custom systems start at ${money(system('system').price)} and web apps at ${money(system('saas').price)}, both fixed-price.`,
+        a: `A landing page built from your Figma is ${cr('Landing page from your Figma (up to 8 sections, responsive)')} credits, or ${cr('Landing page, designed and built')} if we design it too. A 5-page website is ${cr('5-page website from your Figma')} credits from your design, or ${cr('5-page website, designed and built')} designed and built. Credits cost ${range.low}–${range.high} each depending on your plan. Custom systems start at ${money(system('system').price)} and web apps at ${money(system('saas').price)}, both fixed-price.`,
       },
       {
         q: 'How fast can you deliver?',
@@ -835,7 +836,7 @@ export const marketPages = [
       },
       {
         q: 'How does the pilot work?',
-        a: `We deliver ${pilot.credits} credits of real client work, such as a landing page or a brand kit. You pay ${money(pilot.price, 'gbp')} only if you like it, and the fee can count towards a plan.`,
+        a: `We deliver ${pilot.credits} credits of real client work, such as a landing page built from your Figma or four app screens. You pay ${money(pilot.price, 'gbp')} only if you like it, and the fee can count towards a plan.`,
       },
       {
         q: 'Can you work inside our tools?',
@@ -887,7 +888,7 @@ export const marketPages = [
       },
       {
         q: 'How does the pilot work?',
-        a: `We deliver ${pilot.credits} credits of real client work, such as a landing page or a brand kit. You pay ${money(pilot.price)} only if you like it, and the fee can count towards a plan.`,
+        a: `We deliver ${pilot.credits} credits of real client work, such as a landing page built from your Figma or four app screens. You pay ${money(pilot.price)} only if you like it, and the fee can count towards a plan.`,
       },
       {
         q: 'How much cheaper is it than hiring?',

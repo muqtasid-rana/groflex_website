@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Button from '@/components/Button/Button';
 import LineIcon from '@/components/LineIcon/LineIcon';
-import { pricing, aOrAn, money } from '@/data/siteData';
+import { pricing, aOrAn, money, creditText } from '@/data/siteData';
 import { creditItem, creditRange } from '@/data/servicePages';
 
 const tally = { formId: 'kd5KV1', layout: 'modal', width: 676, autoClose: 2500 };
@@ -40,7 +40,7 @@ export default function ServicePricing({ page }) {
                 {items.map((m) => (
                   <li key={m.label}>
                     <span>{m.label}</span>
-                    <strong>{m.credits} cr</strong>
+                    <strong>{creditText(m, true)}</strong>
                   </li>
                 ))}
               </ul>

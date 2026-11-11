@@ -103,6 +103,7 @@ export default function PricingContent() {
                 {aOrAn(pilot.credits) === 'an' ? 'An' : 'A'} {pilot.credits}-credit pilot on a real client task, delivered under your
                 brand. <strong>No card, no contract, no risk.</strong>
               </p>
+              <p className="pricing-pilot__one">The pilot covers one of these:</p>
               <ul className="pricing-pilot__examples">
                 {pilot.examples.map((e) => <li key={e}>{e}</li>)}
               </ul>
@@ -260,7 +261,7 @@ export default function PricingContent() {
                   <dl>
                     <div><dt>You sell it for</dt><dd>{money(m.sell)}</dd></div>
                     <div>
-                      <dt>It costs you with Groflex{m.credits ? ` (${m.credits} credits)` : ''}</dt>
+                      <dt>It costs you with Groflex{m.credits ? ` (${m.credits} credits)` : ' (fixed price)'}</dt>
                       <dd>{formatters[currency].format(costValue)}</dd>
                     </div>
                     <div className="pricing-margin__keep"><dt>You keep</dt><dd>{formatters[currency].format(keep)}</dd></div>
@@ -269,7 +270,10 @@ export default function PricingContent() {
               );
             })}
           </div>
-          <p className="pricing-note">Credit costs use the Growth plan rate. Resale prices are typical UK/US agency rates.</p>
+          <p className="pricing-note">
+            Credit jobs are costed at the Growth plan rate. The SaaS MVP is its fixed starting price. Resale prices are
+            typical UK/US agency rates.
+          </p>
         </div>
       </section>
 

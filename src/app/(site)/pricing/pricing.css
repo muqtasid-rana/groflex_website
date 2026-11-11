@@ -228,11 +228,17 @@
   color: var(--color-white);
 }
 
+.pricing-pilot__one {
+  margin-top: var(--space-lg);
+  font-size: var(--fs-body-sm);
+  color: var(--ahp-muted);
+}
+
 .pricing-pilot__examples {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  margin: var(--space-lg) 0 0;
+  margin: var(--space-sm) 0 0;
   padding: 0;
   list-style: none;
 }

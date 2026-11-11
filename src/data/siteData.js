@@ -496,11 +496,24 @@ export const aOrAn = (n) => (/^(8|11|18)/.test(String(n)) ? 'an' : 'a');
 export const money = (price, currency = 'usd') =>
   currency === 'gbp' ? `£${price.gbp.toLocaleString('en-GB')}` : `$${price.usd.toLocaleString('en-US')}`;
 
+// A credit-menu item's cost as text: "5 credits", "1 credit", "+1–2 credits",
+// or "5 cr" with short. Add-ons (`addon`) are added on top of another item.
+export const creditText = (item, short = false) => {
+  const n = item.max ? `${item.credits}–${item.max}` : `${item.credits}`;
+  const unit = short ? 'cr' : item.credits === 1 && !item.max ? 'credit' : 'credits';
+  return `${item.addon ? '+' : ''}${n} ${unit}`;
+};
+
 export const pricing = {
+  // The pilot covers ONE of the examples, each fitting in its credits.
   pilot: {
     credits: 8,
     price: { usd: 750, gbp: 595 },
-    examples: ['A landing page, designed and built', 'A brand identity kit', '4 app screens'],
+    examples: [
+      'A landing page built from your Figma, with animations or an extra page',
+      'A landing page, designed and built',
+      '4 app screens, designed',
+    ],
   },
 
   // Fixed-price builds. `example` links a tier to its case study.
@@ -563,6 +576,15 @@ export const pricing = {
   // What a credit buys. `credits` is the cost of one item; items marked
   // `estimator` also appear in the monthly estimator.
   creditMenu: {
+    // Build-only work for agencies that already have the design. Listed
+    // first because it's what most agencies send us.
+    'From your design': [
+      { label: 'Landing page from your Figma (up to 8 sections, responsive)', credits: 5, estimator: true },
+      { label: 'Each extra page from your Figma', credits: 1 },
+      { label: '5-page website from your Figma', credits: 9 },
+      { label: 'Advanced animations (GSAP or Framer Motion)', credits: 1, max: 2, addon: true },
+      { label: 'CMS or blog setup', credits: 2, addon: true },
+    ],
     Design: [
       { label: 'Social post or ad set (3 sizes)', credits: 1, estimator: true },
       { label: 'Carousel (up to 10 slides)', credits: 2, estimator: true },
@@ -618,10 +640,10 @@ export const pricing = {
   dedicatedTeam: { perPerson: { usd: 2200, gbp: 1750 } },
 
   // Resale examples. Credit items are costed at the Growth rate; `systemId`
-  // items use that build's starting price.
+  // items use that build's fixed starting price, not credits.
   margin: [
-    { label: 'Landing page', sell: { usd: 4000, gbp: 3200 }, credits: 8 },
-    { label: 'Brand identity kit', sell: { usd: 5000, gbp: 4000 }, credits: 15 },
+    { label: 'Landing page from your Figma', sell: { usd: 2500, gbp: 2000 }, credits: 5 },
+    { label: 'Landing page, designed and built', sell: { usd: 4000, gbp: 3200 }, credits: 8 },
     { label: 'SaaS MVP', sell: { usd: 40000, gbp: 32000 }, systemId: 'saas' },
   ],
 
@@ -642,6 +664,7 @@ export const pricing = {
   ],
 
   faq: [
+    { q: 'Can you build from our Figma file?', a: 'Yes, and most agencies start there. A landing page built from your Figma, up to eight sections and responsive, is 5 credits. Each extra page is 1 credit. You only pay for the build, because the design is already yours.' },
     { q: 'What is a credit?', a: 'A credit is a fixed unit of work, roughly four hours of senior design or development time. Every deliverable has a set credit cost, so you know the price before we start.' },
     { q: 'What if we don’t like the pilot?', a: 'Then you don’t pay. There is no upfront payment for the pilot. You only pay once you’ve seen the work and liked it.' },
     { q: 'How many revisions are included?', a: 'Two revision rounds on every deliverable. A change to the original brief counts as new work and is quoted in credits first.' },

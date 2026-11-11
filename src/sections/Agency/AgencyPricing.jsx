@@ -47,21 +47,28 @@ const systemItem = (id) => {
 };
 const creditExamples = [
   {
-    title: 'Design',
-    items: pick(pricing.creditMenu.Design, [
-      'Social post or ad set (3 sizes)',
-      'App screen design',
-      'Web page design',
-      'Brand identity kit',
+    title: 'From your design',
+    items: pick(pricing.creditMenu['From your design'], [
+      'Landing page from your Figma (up to 8 sections, responsive)',
+      'Each extra page from your Figma',
+      '5-page website from your Figma',
     ]),
   },
   {
-    title: 'Development',
+    title: 'Design and build',
     items: [
       ...pick(pricing.creditMenu.Development, ['Landing page, designed and built', '5-page website, designed and built']),
       systemItem('saas'),
       systemItem('mobile'),
     ],
+  },
+  {
+    title: 'Design only',
+    items: pick(pricing.creditMenu.Design, [
+      'Social post or ad set (3 sizes)',
+      'App screen design',
+      'Web page design',
+    ]),
   },
 ];
 
@@ -162,7 +169,10 @@ export default function AgencyPricing() {
             <h3 className="ah-pilot__title">
               Start with {aOrAn(pilot.credits)} {pilot.credits}-credit pilot. <em>$0 upfront.</em>
             </h3>
-            <p>Pay {usd(pilot.price)} only once you&apos;ve seen the work and liked it.</p>
+            <p>
+              One real job, like a landing page built from your Figma. Pay {usd(pilot.price)} only once you&apos;ve
+              seen the work and liked it.
+            </p>
           </div>
           <Button variant="brand" size="lg" tallyConfig={tally}>Start your pilot</Button>
         </div>

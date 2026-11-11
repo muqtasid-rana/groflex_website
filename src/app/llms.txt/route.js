@@ -1,4 +1,4 @@
-import { pricing, services } from '@/data/siteData';
+import { pricing, services, creditText } from '@/data/siteData';
 import { getAllBlogs } from '@/lib/blogs';
 import { SITE_URL, ENTITY_DESCRIPTION } from '@/lib/seo';
 import { servicePages, marketPages } from '@/data/servicePages';
@@ -47,6 +47,10 @@ export async function GET() {
     ...systems.map((s) => `- ${s.name}: from ${both(s.price)}, ${s.timeline}. ${s.description}`),
     `- App care: from ${both(appCare.price)} a month.`,
     '- One credit is a fixed unit of work (about four hours of senior design or development time). Every deliverable has a set credit cost.',
+    ...pricing.creditMenu['From your design']
+      .filter((m) => !m.addon)
+      .map((m) => `- ${m.label}: ${creditText(m)}.`),
+    `- Landing page, designed and built: ${creditText(pricing.creditMenu.Development.find((m) => m.label === 'Landing page, designed and built'))}.`,
     '',
     '## Service pages',
     '',
