@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { getAllBlogs, deleteBlog } from '@/lib/blogs';
 import Link from 'next/link';
+import TrafficPanel from '@/components/admin/TrafficPanel/TrafficPanel';
 
 export default function AdminDashboard() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -56,7 +57,7 @@ export default function AdminDashboard() {
   return (
     <div className="admin-dash">
       <div className="admin-dash__topbar">
-        <h1 className="admin-dash__title">Blog Manager</h1>
+        <h1 className="admin-dash__title">Dashboard</h1>
         <div className="admin-dash__actions-top">
           <Link href="/admin/gameplans" className="admin-dash__btn admin-dash__btn--ghost">
             <i className="fa-solid fa-clipboard-list"></i> Gameplans
@@ -68,6 +69,12 @@ export default function AdminDashboard() {
             <i className="fa-solid fa-right-from-bracket"></i> Logout
           </button>
         </div>
+      </div>
+
+      <TrafficPanel />
+
+      <div className="admin-dash__section-head">
+        <h2 className="admin-dash__section-title">Blog posts</h2>
       </div>
 
       {loading ? (

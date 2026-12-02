@@ -4,6 +4,7 @@ import '@/styles/global.css';
 import { Analytics } from "@vercel/analytics/next";
 import Script from 'next/script';
 import JsonLd from '@/components/JsonLd/JsonLd';
+import TrafficTracker from '@/components/TrafficTracker/TrafficTracker';
 import { SITE_URL, SITE_NAME, ENTITY_DESCRIPTION, DEFAULT_OG_IMAGE, organizationJsonLd } from '@/lib/seo';
 import { Plus_Jakarta_Sans, Nunito_Sans, Fraunces } from 'next/font/google';
 
@@ -79,6 +80,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <Analytics />
+        <TrafficTracker />
       </body>
     </html>
   );

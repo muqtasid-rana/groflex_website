@@ -57,7 +57,7 @@ export default function AdminGameplans() {
         <h1 className="admin-dash__title">Gameplan Submissions</h1>
         <div className="admin-dash__actions-top">
           <Link href="/admin" className="admin-dash__btn admin-dash__btn--ghost">
-            <i className="fa-solid fa-arrow-left"></i> Blogs
+            <i className="fa-solid fa-arrow-left"></i> Dashboard
           </Link>
           <button onClick={handleLogout} className="admin-dash__btn admin-dash__btn--ghost">
             <i className="fa-solid fa-right-from-bracket"></i> Logout
