@@ -4,6 +4,7 @@ import {
   limit,
   orderBy,
   query,
+  startAfter,
   where,
   Timestamp,
 } from 'firebase/firestore';
@@ -29,16 +30,27 @@ export function rangeStart(days, now = new Date()) {
   return d;
 }
 
+// Firestore refuses a query limit above 10,000, so the range is read in pages
+const PAGE_SIZE = 5000;
+
 export async function getVisits(days) {
   const db = await getDb();
-  const q = query(
-    collection(db, COLLECTION),
-    where('at', '>=', Timestamp.fromDate(rangeStart(days))),
-    orderBy('at', 'asc'),
-    limit(MAX_VIEWS_PER_LOAD)
-  );
-  const snap = await getDocs(q);
-  return snap.docs
+  const docs = [];
+  let last = null;
+  while (docs.length < MAX_VIEWS_PER_LOAD) {
+    const parts = [
+      collection(db, COLLECTION),
+      where('at', '>=', Timestamp.fromDate(rangeStart(days))),
+      orderBy('at', 'asc'),
+    ];
+    if (last) parts.push(startAfter(last));
+    parts.push(limit(Math.min(PAGE_SIZE, MAX_VIEWS_PER_LOAD - docs.length)));
+    const snap = await getDocs(query(...parts));
+    docs.push(...snap.docs);
+    if (snap.docs.length < PAGE_SIZE) break;
+    last = snap.docs[snap.docs.length - 1];
+  }
+  return docs
     .map((d) => {
       const data = d.data();
       const at = data.at?.toDate?.();
